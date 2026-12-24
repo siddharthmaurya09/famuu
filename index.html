@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b36">
+  <meta name="description" content="A little winter wonderland made to celebrate one extraordinary person.">
+  <meta property="og:title" content="A Winter Wonderland Birthday">
+  <meta property="og:description" content="A little winter wonderland, made just for you.">
+  <meta property="og:type" content="website">
+  <title>A Winter Wonderland Birthday ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Back to beginning"><span class="brand-mark">✧</span> WINTER WISHES</a>
+    <nav aria-label="Main navigation">
+      <a href="#letter">The letter</a><a href="#memories">Memories</a><a href="#wishes">Wishes</a><a href="#surprise">Surprise</a>
+    </nav>
+    <button class="icon-button" id="snow-toggle" type="button" aria-pressed="true" title="Toggle snowfall">❄ <span class="sr-only">Toggle snowfall</span></button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-kicker"><span class="sparkle">✦</span> A VERY SPECIAL DAY <span class="sparkle">✦</span></div>
+      <p class="eyebrow">A little magic is falling from the sky</p>
+      <h1>Happy Birthday,<br><em id="hero-name">Beautiful Soul</em><span class="hero-period">.</span></h1>
+      <p class="hero-copy">Tonight, the stars are a little brighter, the snow a little softer, and the world is celebrating <span id="hero-name-inline">you</span>.</p>
+      <div class="hero-actions">
+        <button class="primary-button" id="open-gift" type="button"><span>Open your little surprise</span><b>↗</b></button>
+        <a class="text-link" href="#letter">Take the scenic route ↓</a>
+      </div>
+      <div class="hero-scene" aria-label="Illustration of a winter night">
+        <div class="moon"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="cabin"><div class="cabin-roof"></div><div class="cabin-body"><span class="window"></span><span class="door"></span></div><div class="smoke">﹏</div></div>
+        <div class="pine pine-one">♠</div><div class="pine pine-two">♠</div><div class="pine pine-three">♠</div>
+        <div class="scene-caption">somewhere between a snowflake & a wish</div>
+      </div>
+      <div class="scroll-cue"><span></span> SCROLL TO FEEL THE MAGIC</div>
+    </section>
+
+    <section class="intro section-wrap reveal" id="letter">
+      <div class="section-index">01 / A NOTE FROM THE HEART</div>
+      <div class="letter-card">
+        <div class="letter-stamp">WITH<br>LOVE <span>♡</span></div>
+        <p class="script-line">To my favourite person,</p>
+        <h2>Some people make<br>every season feel like <em>spring.</em></h2>
+        <p class="letter-copy" id="main-message">Today is your day, and I hope it feels as wonderful as you make life feel for the people around you. May this new chapter bring gentle mornings, fearless dreams, unexpected adventures, and a thousand tiny reasons to smile. You deserve the kind of happiness that stays long after the candles are blown out.</p>
+        <p class="signature">With all the warmth in the world, <span>♡</span></p>
+      </div>
+    </section>
+
+    <section class="countdown-section section-wrap reveal" id="countdown">
+      <div class="section-index">02 / THE BIG DAY</div>
+      <div class="countdown-panel">
+        <div><p class="eyebrow">A moment worth celebrating</p><h2 id="countdown-title">Today is yours.</h2><p class="muted" id="countdown-subtitle">Make a wish. Then make it happen.</p></div>
+        <div class="countdown" aria-label="Birthday countdown">
+          <div><strong id="days">00</strong><span>DAYS</span></div><i>:</i><div><strong id="hours">00</strong><span>HOURS</span></div><i>:</i><div><strong id="minutes">00</strong><span>MINUTES</span></div><i>:</i><div><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+        <label class="date-label" for="birthday-date">Set the birthday date <input id="birthday-date" type="date"></label>
+      </div>
+    </section>
+
+    <section class="memories section-wrap reveal" id="memories">
+      <div class="section-index">03 / LITTLE PIECES OF FOREVER</div>
+      <div class="section-heading"><div><p class="eyebrow">The memory gallery</p><h2>Moments that<br><em>deserve a snow globe.</em></h2></div><p class="section-description">Add your favourite photographs. Arrange them, give them a caption, and open each one like a tiny window into a beautiful memory.</p></div>
+      <div class="upload-panel">
+        <div class="upload-copy"><span class="upload-icon">＋</span><div><strong>Build your memory wall</strong><p>Choose as many photos as you like. They stay saved in this browser on this device.</p></div></div>
+        <label class="upload-button" for="photo-input">＋ Add your photos</label>
+        <input id="photo-input" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="gallery-toolbar"><span id="photo-count">YOUR GALLERY · 0 PHOTOS</span><span>Drag photos to rearrange · tap to view</span></div>
+      <div class="photo-grid" id="photo-grid">
+        <div class="empty-gallery"><span>❄</span><p>Your memories will sparkle here.</p><small>Start by adding a few favourite photos.</small></div>
+      </div>
+    </section>
+
+    <section class="timeline-section section-wrap reveal" id="chapters">
+      <div class="section-index">04 / THE STORY SO FAR</div>
+      <div class="center-heading"><p class="eyebrow">A collection of chapters</p><h2>And the best is<br><em>still unwritten.</em></h2><p class="muted">A few chapters from a story that keeps getting better.</p></div>
+      <div class="timeline">
+        <article class="timeline-item"><span class="timeline-dot">✦</span><div class="timeline-date">CHAPTER ONE</div><h3>The day the world got luckier</h3><p>The beginning of a one-of-a-kind story. A little wonder arrived, and nothing was quite the same again.</p></article>
+        <article class="timeline-item"><span class="timeline-dot">✧</span><div class="timeline-date">CHAPTER TWO</div><h3>All the little firsts</h3><p>New places, new people, new dreams. Every first became a stepping stone to something wonderful.</p></article>
+        <article class="timeline-item"><span class="timeline-dot">❄</span><div class="timeline-date">CHAPTER THREE</div><h3>The moments that made us</h3><p>The laughter, the lessons, the happy accidents, and the memories that became part of the heart.</p></article>
+        <article class="timeline-item"><span class="timeline-dot">♡</span><div class="timeline-date">THE NEXT CHAPTER</div><h3>More magic is waiting</h3><p>More places to see, goals to reach, people to love, and reasons to celebrate. This is only the beginning.</p></article>
+      </div>
+    </section>
+
+    <section class="wishes-section section-wrap reveal" id="wishes">
+      <div class="section-index">05 / WORDS TO KEEP</div>
+      <div class="section-heading"><div><p class="eyebrow">A pocketful of good things</p><h2>May life bring you<br><em>all of this & more.</em></h2></div><p class="section-description">Little wishes for the year ahead. Click a card to turn it over.</p></div>
+      <div class="wish-grid">
+        <button class="wish-card" type="button"><span class="wish-symbol">☼</span><strong>Bright mornings</strong><span class="wish-back">May every sunrise bring a fresh reason to feel hopeful.</span></button>
+        <button class="wish-card" type="button"><span class="wish-symbol">✈</span><strong>Beautiful adventures</strong><span class="wish-back">May your passport collect stories and your heart collect wonder.</span></button>
+        <button class="wish-card" type="button"><span class="wish-symbol">♡</span><strong>Real connections</strong><span class="wish-back">May you always be surrounded by people who feel like home.</span></button>
+        <button class="wish-card" type="button"><span class="wish-symbol">✧</span><strong>Dreams in motion</strong><span class="wish-back">May the things you quietly wish for find their way to you.</span></button>
+        <button class="wish-card" type="button"><span class="wish-symbol">☾</span><strong>Peaceful nights</strong><span class="wish-back">May your mind find calm and your heart feel at ease.</span></button>
+        <button class="wish-card" type="button"><span class="wish-symbol">❄</span><strong>Everyday magic</strong><span class="wish-back">May ordinary days surprise you in extraordinary ways.</span></button>
+      </div>
+    </section>
+
+    <section class="playlist-section section-wrap reveal" id="song">
+      <div class="section-index">06 / SET THE MOOD</div>
+      <div class="music-card">
+        <div class="vinyl"><div class="vinyl-label">♫</div></div>
+        <div class="music-info"><p class="eyebrow">A soundtrack for your day</p><h2>Press play on<br><em>the good stuff.</em></h2><p class="muted">Add a song that reminds you of them. Audio plays only when you choose.</p>
+          <label class="upload-button small" for="audio-input">＋ Choose an audio file</label><input id="audio-input" type="file" accept="audio/*" hidden>
+          <audio id="birthday-audio" controls preload="none"></audio><p class="tiny-note" id="audio-status">No song selected yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="surprise-section section-wrap reveal" id="surprise">
+      <div class="section-index">07 / ONE LAST LITTLE SURPRISE</div>
+      <div class="surprise-card">
+        <div class="surprise-stars">✦　✧　✦</div><p class="eyebrow">A wish, wrapped in winter</p><h2>Ready for your<br><em>final surprise?</em></h2><p>Take a breath, close your eyes for a second, and make your biggest wish.</p>
+        <button class="primary-button" id="reveal-surprise" type="button">Reveal the surprise <b>✧</b></button>
+        <div class="surprise-reveal" id="surprise-reveal" hidden><div class="cake">🎂</div><h3>You are someone's favourite reason to smile.</h3><p>Never forget how loved, appreciated, and wonderfully one-of-a-kind you are. Happy Birthday! ♡</p><button class="outline-button" id="celebrate" type="button">Let it snow confetti ✨</button></div>
+      </div>
+    </section>
+
+    <section class="guestbook section-wrap reveal" id="guestbook">
+      <div class="section-index">08 / LEAVE A LITTLE LOVE</div>
+      <div class="guestbook-card"><p class="eyebrow">The birthday guestbook</p><h2>Write a wish<br><em>for the year ahead.</em></h2><div class="editor-grid"><label>Your name<input id="sender-name" type="text" placeholder="A friend who loves you"></label><label>Your birthday wish<textarea id="sender-wish" rows="3" placeholder="I hope this year brings you..."></textarea></label></div><button class="primary-button" id="add-wish" type="button">Add your wish <b>♡</b></button><div class="guest-wishes" id="guest-wishes"><p class="muted tiny-note">Your notes will appear here on this device.</p></div></div>
+    </section>
+
+    <section class="closing section-wrap reveal">
+      <div class="closing-ornament">✧ ❄ ✧</div><p class="eyebrow">Until the next beautiful chapter</p><h2>Keep being<br><em>your kind of magic.</em></h2><p class="closing-copy">The world is better with you in it. Here's to another trip around the sun, wrapped in love, laughter, and a little winter wonder.</p>
+      <button class="text-link" id="back-top" type="button">Back to the beginning ↑</button>
+      <footer>MADE WITH <span>♡</span> AND A LITTLE BIT OF SNOW <small>© <span id="year"></span> · A birthday keepsake</small></footer>
+    </section>
+  </main>
+
+  <aside class="edit-dock" aria-label="Personalize this birthday page">
+    <button id="edit-toggle" type="button">✎ Personalize</button>
+    <div class="edit-panel" id="edit-panel" hidden>
+      <label>Birthday person's name<input id="name-input" type="text" value="Beautiful Soul" maxlength="32"></label>
+      <label>Your personal message<textarea id="message-input" rows="4">Today is your day, and I hope it feels as wonderful as you make life feel for the people around you. May this new chapter bring gentle mornings, fearless dreams, unexpected adventures, and a thousand tiny reasons to smile. You deserve the kind of happiness that stays long after the candles are blown out.</textarea></label>
+      <button class="primary-button full" id="save-personalization" type="button">Save changes ✓</button>
+      <p class="tiny-note">Saved privately in this browser. For everyone to see your edits, update the project files and push them to GitHub.</p>
+      <button class="outline-button full" id="export-data" type="button">Export my memories & wishes</button>
+    </div>
+  </aside>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button><figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure><button class="lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">This birthday experience needs JavaScript enabled. The birthday wishes are still yours. ♡</p></noscript>
+</body>
+</html>
